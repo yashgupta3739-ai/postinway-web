@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Postinway. — Share Thoughts, Photos & Polls</title>
   <meta name="description" content="Postinway is a clean, fast social app to share photos, ask questions, run live polls, and connect with friends. Download on PhonePe Appstore." />
+  <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,7 +16,6 @@
       --brand-blue: #0056D2;
       --brand-sky: #0EA5E9;
       --phonepe-orange: #F25C19;
-      --phonepe-orange-hover: #D9480F;
       --text-dark: #0F172A;
       --text-muted: #64748B;
       --border-light: #E2E8F0;
@@ -36,15 +36,14 @@
       position: relative;
     }
 
-    /* Subtle Modern Soft-Blue & Warm-Orange Ambient Backdrop */
     .page-bg {
       position: fixed;
       inset: 0;
       z-index: -2;
       background:
-        radial-gradient(circle at 10% 15%, rgba(0, 86, 210, 0.08), transparent 42%),
-        radial-gradient(circle at 90% 20%, rgba(242, 92, 25, 0.07), transparent 40%),
-        radial-gradient(circle at 50% 95%, rgba(14, 165, 233, 0.07), transparent 45%),
+        radial-gradient(circle at 10% 15%, rgba(0, 86, 210, 0.09), transparent 42%),
+        radial-gradient(circle at 90% 20%, rgba(242, 92, 25, 0.08), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(14, 165, 233, 0.08), transparent 45%),
         #F8FAFC;
     }
 
@@ -72,24 +71,31 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       text-decoration: none;
       color: var(--text-dark);
     }
 
     .brand-logo-wrap {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
       background: #FFFFFF;
       border: 1px solid var(--border-light);
       display: grid;
       place-items: center;
-      box-shadow: 0 6px 18px rgba(0, 86, 210, 0.12);
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 86, 210, 0.12);
+    }
+
+    .brand-logo-wrap img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
     }
 
     .brand-text {
-      font-size: 25px;
+      font-size: 26px;
       font-weight: 800;
       letter-spacing: -0.8px;
       color: #0F172A;
@@ -106,7 +112,7 @@
       background: #FFFFFF;
       border: 1px solid var(--border-light);
       color: var(--text-dark);
-      padding: 9px 18px;
+      padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
@@ -294,7 +300,6 @@
       flex-direction: column;
     }
 
-    /* App Top Header matching screenshot */
     .app-nav {
       padding: 14px 14px 8px;
       display: flex;
@@ -317,13 +322,21 @@
     }
 
     .mini-logo-ring {
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       border: 1.5px solid #0056D2;
       display: grid;
       place-items: center;
       background: #fff;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .mini-logo-ring img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
     }
 
     .app-search {
@@ -354,7 +367,6 @@
       color: #64748B;
     }
 
-    /* Filter Chips matching screenshot */
     .app-chips {
       padding: 0 12px 10px;
       display: flex;
@@ -388,7 +400,6 @@
       object-fit: cover;
     }
 
-    /* Feed Post matching screenshot */
     .app-post {
       padding: 10px 12px;
     }
@@ -426,7 +437,6 @@
       display: block;
     }
 
-    /* Bottom Nav matching screenshot */
     .app-bottom-bar {
       border-top: 1px solid #E2E8F0;
       padding: 9px 18px;
@@ -567,23 +577,7 @@
   <header>
     <a href="#" class="brand">
       <div class="brand-logo-wrap">
-        <!-- Exact Postinway Blue P + Arrow Logo SVG -->
-        <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="pGradTop" x1="16" y1="8" x2="54" y2="34" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#38BDF8"/>
-              <stop offset="100%" stop-color="#0284C7"/>
-            </linearGradient>
-            <linearGradient id="pGradBot" x1="14" y1="56" x2="50" y2="26" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#1E3A8A"/>
-              <stop offset="100%" stop-color="#0066FF"/>
-            </linearGradient>
-          </defs>
-          <!-- Upper P curve -->
-          <path d="M22 10H38C47.5 10 53 16 53 24.5C53 33 47.5 39 38 39H23L27 31H37.5C42.2 31 45 28.4 45 24.5C45 20.6 42.2 18 37.5 18H19L22 10Z" fill="url(#pGradTop)"/>
-          <!-- Stem + sweeping arrow -->
-          <path d="M15 54L21 34C23 28 28 25 34 25H37V20L47 27.5L37 35V30H33C29.5 30 27.5 31.8 26.3 35.5L21.5 54H15Z" fill="url(#pGradBot)"/>
-        </svg>
+        <img src="logo.png" alt="Postinway Logo" />
       </div>
       <div class="brand-text">Postinway<span>.</span></div>
     </a>
@@ -649,10 +643,7 @@
                 <span>💬</span>
                 <span>🔔</span>
                 <div class="mini-logo-ring">
-                  <svg width="15" height="15" viewBox="0 0 64 64" fill="none">
-                    <path d="M22 10H38C47.5 10 53 16 53 24.5C53 33 47.5 39 38 39H23L27 31H37.5C42.2 31 45 28.4 45 24.5C45 20.6 42.2 18 37.5 18H19L22 10Z" fill="#0EA5E9"/>
-                    <path d="M15 54L21 34C23 28 28 25 34 25H37V20L47 27.5L37 35V30H33C29.5 30 27.5 31.8 26.3 35.5L21.5 54H15Z" fill="#0056D2"/>
-                  </svg>
+                  <img src="logo.png" alt="Logo" />
                 </div>
               </div>
             </div>
@@ -661,10 +652,7 @@
 
             <div class="app-composer">
               <div class="mini-logo-ring">
-                <svg width="15" height="15" viewBox="0 0 64 64" fill="none">
-                  <path d="M22 10H38C47.5 10 53 16 53 24.5C53 33 47.5 39 38 39H23L27 31H37.5C42.2 31 45 28.4 45 24.5C45 20.6 42.2 18 37.5 18H19L22 10Z" fill="#0EA5E9"/>
-                  <path d="M15 54L21 34C23 28 28 25 34 25H37V20L47 27.5L37 35V30H33C29.5 30 27.5 31.8 26.3 35.5L21.5 54H15Z" fill="#0056D2"/>
-                </svg>
+                <img src="logo.png" alt="Logo" />
               </div>
               <div class="composer-input">Share a thought or ask a question...</div>
             </div>
