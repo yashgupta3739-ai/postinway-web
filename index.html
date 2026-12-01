@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Postinway — Share Photos, Polls & Connect</title>
-  <meta name="description" content="Postinway is a modern visual social app to share photos, run interactive polls, and chat in real time. Download now on PhonePe Appstore." />
+  <title>Postinway. — Share Thoughts, Photos & Polls</title>
+  <meta name="description" content="Postinway is a clean, fast social app to share photos, ask questions, run live polls, and connect with friends. Download on PhonePe Appstore." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-main: #080A0F;
-      --bg-surface: rgba(18, 22, 33, 0.72);
-      --border-subtle: rgba(255, 255, 255, 0.09);
-      --brand-blue: #0066FF;
-      --brand-sky: #38BDF8;
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --brand-blue: #0056D2;
+      --brand-sky: #0EA5E9;
       --phonepe-orange: #F25C19;
-      --phonepe-orange-dark: #D9480F;
-      --text-white: #F8FAFC;
-      --text-gray: #94A3B8;
+      --phonepe-orange-hover: #D9480F;
+      --text-dark: #0F172A;
+      --text-muted: #64748B;
+      --border-light: #E2E8F0;
     }
 
     * {
@@ -29,42 +29,41 @@
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-main);
-      color: var(--text-white);
+      background-color: var(--bg-page);
+      color: var(--text-dark);
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Ambient Glow Background */
-    .ambient-bg {
+    /* Subtle Modern Soft-Blue & Warm-Orange Ambient Backdrop */
+    .page-bg {
       position: fixed;
       inset: 0;
       z-index: -2;
       background:
-        radial-gradient(circle at 12% 18%, rgba(0, 102, 255, 0.24), transparent 40%),
-        radial-gradient(circle at 88% 22%, rgba(242, 92, 25, 0.20), transparent 42%),
-        radial-gradient(circle at 50% 90%, rgba(56, 189, 248, 0.12), transparent 50%),
-        #080A0F;
+        radial-gradient(circle at 10% 15%, rgba(0, 86, 210, 0.08), transparent 42%),
+        radial-gradient(circle at 90% 20%, rgba(242, 92, 25, 0.07), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(14, 165, 233, 0.07), transparent 45%),
+        #F8FAFC;
     }
 
-    .grid-overlay {
+    .dot-pattern {
       position: fixed;
       inset: 0;
       z-index: -1;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
-      -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.45;
+      mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
     }
 
-    /* Navbar */
+    /* Header */
     header {
-      max-width: 1140px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 22px 24px;
+      padding: 20px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -73,110 +72,112 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       text-decoration: none;
-      color: #fff;
+      color: var(--text-dark);
     }
 
-    .brand-mark {
-      width: 40px;
-      height: 40px;
+    .brand-logo-wrap {
+      width: 42px;
+      height: 42px;
       border-radius: 13px;
-      background: linear-gradient(135deg, #0066FF, #00C6FF);
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
       display: grid;
       place-items: center;
+      box-shadow: 0 6px 18px rgba(0, 86, 210, 0.12);
+    }
+
+    .brand-text {
+      font-size: 25px;
       font-weight: 800;
-      font-size: 21px;
-      box-shadow: 0 8px 24px rgba(0, 102, 255, 0.4);
+      letter-spacing: -0.8px;
+      color: #0F172A;
     }
 
-    .brand-title {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.6px;
+    .brand-text span {
+      color: var(--brand-blue);
     }
 
-    .brand-title span {
-      color: var(--brand-sky);
-    }
-
-    .nav-cta {
+    .top-download-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(242, 92, 25, 0.14);
-      border: 1px solid rgba(242, 92, 25, 0.45);
-      color: #FFEDD5;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      color: var(--text-dark);
       padding: 9px 18px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
       text-decoration: none;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
       transition: all 0.2s ease;
     }
 
-    .nav-cta:hover {
-      background: var(--phonepe-orange);
-      color: #fff;
+    .top-download-pill:hover {
+      border-color: var(--phonepe-orange);
+      color: var(--phonepe-orange);
+      transform: translateY(-1px);
     }
 
     /* Hero Section */
     .hero {
-      max-width: 1140px;
-      margin: 14px auto 68px;
+      max-width: 1120px;
+      margin: 10px auto 64px;
       padding: 16px 24px;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.12fr 0.88fr;
       gap: 48px;
       align-items: center;
     }
 
-    .pill-tag {
+    .store-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
-      color: #E2E8F0;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: var(--brand-blue);
       padding: 7px 14px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 22px;
+      font-weight: 700;
+      margin-bottom: 20px;
     }
 
-    .status-dot {
+    .live-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #22C55E;
-      box-shadow: 0 0 10px #22C55E;
+      background: #16A34A;
     }
 
     h1 {
-      font-size: clamp(36px, 5vw, 56px);
+      font-size: clamp(36px, 4.8vw, 54px);
       font-weight: 800;
       line-height: 1.08;
       letter-spacing: -1.5px;
+      color: #0F172A;
       margin-bottom: 18px;
     }
 
-    .text-highlight {
-      background: linear-gradient(135deg, #FFFFFF 15%, #60A5FA 65%, #38BDF8 100%);
+    h1 span {
+      background: linear-gradient(135deg, #0056D2 0%, #0EA5E9 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .hero-desc {
+    .hero-sub {
       font-size: 17px;
       line-height: 1.65;
-      color: var(--text-gray);
-      max-width: 510px;
-      margin-bottom: 32px;
+      color: var(--text-muted);
+      max-width: 500px;
+      margin-bottom: 30px;
     }
 
-    /* Official PhonePe Appstore Download Button */
-    .download-wrap {
+    /* Official PhonePe Appstore Download CTA */
+    .cta-box {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -188,22 +189,21 @@
       display: inline-flex;
       align-items: center;
       gap: 15px;
-      background: linear-gradient(135deg, var(--phonepe-orange) 0%, var(--phonepe-orange-dark) 100%);
+      background: linear-gradient(135deg, var(--phonepe-orange) 0%, #E04B0B 100%);
       color: #FFFFFF;
       text-decoration: none;
       padding: 14px 28px;
       border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 16px 38px rgba(242, 92, 25, 0.38);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 14px 32px rgba(242, 92, 25, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .phonepe-btn:hover {
       transform: translateY(-3px);
-      box-shadow: 0 22px 46px rgba(242, 92, 25, 0.52);
+      box-shadow: 0 20px 40px rgba(242, 92, 25, 0.38);
     }
 
-    .pe-circle {
+    .pe-badge {
       width: 44px;
       height: 44px;
       border-radius: 50%;
@@ -214,213 +214,239 @@
       font-size: 24px;
       font-weight: 900;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
 
-    .btn-label-top {
+    .btn-small {
       display: block;
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.9px;
+      letter-spacing: 0.8px;
       color: #FFEDD5;
       font-weight: 700;
     }
 
-    .btn-label-main {
+    .btn-big {
       display: block;
       font-size: 19px;
       font-weight: 800;
       letter-spacing: -0.3px;
     }
 
-    .store-caption {
+    .meta-note {
       font-size: 12px;
-      color: var(--text-gray);
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      color: var(--text-muted);
+      font-weight: 500;
     }
 
-    .highlights-row {
+    .quick-stats {
       display: flex;
       gap: 28px;
       padding-top: 20px;
-      border-top: 1px solid var(--border-subtle);
+      border-top: 1px solid var(--border-light);
     }
 
-    .hl-box strong {
+    .q-stat strong {
       display: block;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
-      color: #fff;
+      color: #0F172A;
     }
 
-    .hl-box span {
+    .q-stat span {
       font-size: 12px;
-      color: var(--text-gray);
+      color: var(--text-muted);
     }
 
-    /* Interactive Phone Preview */
-    .mockup-area {
+    /* Authentic Postinway App Phone Frame */
+    .phone-wrap {
       position: relative;
       display: flex;
       justify-content: center;
     }
 
-    .mockup-glow {
+    .phone-halo {
       position: absolute;
-      width: 310px;
-      height: 310px;
-      background: radial-gradient(circle, rgba(0, 102, 255, 0.45), rgba(242, 92, 25, 0.28), transparent 70%);
-      filter: blur(42px);
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(0, 86, 210, 0.18), rgba(14, 165, 233, 0.12), transparent 70%);
+      filter: blur(36px);
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
       z-index: 0;
     }
 
-    .phone-body {
+    .phone-shell {
       position: relative;
       z-index: 1;
-      width: 318px;
-      background: #0D111A;
+      width: 316px;
+      background: #0F172A;
       border-radius: 42px;
-      padding: 12px;
-      border: 2px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8);
+      padding: 11px;
+      box-shadow: 0 28px 65px rgba(15, 23, 42, 0.22);
     }
 
-    .phone-inner {
-      background: #111623;
+    .phone-display {
+      background: #FFFFFF;
       border-radius: 32px;
-      padding: 16px 14px;
       overflow: hidden;
-    }
-
-    .mock-header {
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
+    }
+
+    /* App Top Header matching screenshot */
+    .app-nav {
+      padding: 14px 14px 8px;
+      display: flex;
       align-items: center;
-      margin-bottom: 12px;
+      justify-content: space-between;
     }
 
-    .mock-logo {
-      font-size: 18px;
+    .app-wordmark {
+      font-size: 20px;
       font-weight: 800;
-      letter-spacing: -0.4px;
+      letter-spacing: -0.6px;
+      color: #0F172A;
     }
 
-    .mock-chips {
+    .app-icons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #475569;
+    }
+
+    .mini-logo-ring {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid #0056D2;
+      display: grid;
+      place-items: center;
+      background: #fff;
+    }
+
+    .app-search {
+      margin: 0 12px 8px;
+      background: #F1F5F9;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 11px;
+      color: #94A3B8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .app-composer {
+      margin: 0 12px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .composer-input {
+      flex: 1;
+      background: #F1F5F9;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 11px;
+      color: #64748B;
+    }
+
+    /* Filter Chips matching screenshot */
+    .app-chips {
+      padding: 0 12px 10px;
       display: flex;
       gap: 6px;
-      margin-bottom: 12px;
+      border-bottom: 1px solid #F1F5F9;
     }
 
-    .mock-chip {
+    .app-chip {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 5px 9px;
+      padding: 5px 10px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.06);
-      color: #CBD5E1;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #F1F5F9;
+      color: #1E293B;
       cursor: pointer;
       transition: all 0.2s;
     }
 
-    .mock-chip.active {
-      background: var(--brand-blue);
-      color: #fff;
-      border-color: var(--brand-blue);
+    .app-chip.active {
+      background: #0056D2;
+      color: #FFFFFF;
     }
 
-    .mock-chip img {
+    .app-chip img {
       width: 16px;
       height: 16px;
       border-radius: 50%;
       object-fit: cover;
     }
 
-    .mock-card {
-      background: rgba(24, 31, 48, 0.85);
-      border-radius: 18px;
-      padding: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      margin-bottom: 10px;
+    /* Feed Post matching screenshot */
+    .app-post {
+      padding: 10px 12px;
     }
 
-    .mock-author {
+    .post-head {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
-    .mock-avatar {
-      width: 28px;
-      height: 28px;
+    .user-circle {
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid var(--brand-sky);
+      background: #0D9488;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
     }
 
-    .mock-img {
+    .post-caption {
+      font-size: 12px;
+      margin-bottom: 7px;
+      color: #0F172A;
+    }
+
+    .post-image {
       width: 100%;
-      height: 185px;
-      border-radius: 13px;
+      height: 205px;
+      border-radius: 12px;
       object-fit: cover;
       display: block;
-      margin-bottom: 8px;
     }
 
-    .mock-footer {
+    /* Bottom Nav matching screenshot */
+    .app-bottom-bar {
+      border-top: 1px solid #E2E8F0;
+      padding: 9px 18px;
       display: flex;
       justify-content: space-between;
-      font-size: 11px;
-      color: #94A3B8;
-      font-weight: 600;
+      align-items: center;
+      background: #FFFFFF;
+      color: #64748B;
+      font-size: 15px;
     }
 
-    .mock-poll {
-      background: rgba(0, 102, 255, 0.12);
-      border: 1px solid rgba(0, 102, 255, 0.28);
-      border-radius: 15px;
-      padding: 10px;
+    .app-bottom-bar .active-nav {
+      color: #0056D2;
+      font-weight: 800;
     }
 
-    .poll-opt {
-      margin-top: 6px;
-      background: rgba(255, 255, 255, 0.07);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 11px;
-      font-weight: 600;
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .poll-progress {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      background: rgba(0, 102, 255, 0.45);
-      transition: width 0.35s ease;
-    }
-
-    .poll-opt span {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Feature Grid */
-    .features {
-      max-width: 1140px;
-      margin: 0 auto 72px;
+    /* Feature Cards */
+    .features-wrap {
+      max-width: 1120px;
+      margin: 0 auto 68px;
       padding: 0 24px;
     }
 
@@ -430,53 +456,54 @@
       gap: 16px;
     }
 
-    .feature-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
+    .f-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
       border-radius: 22px;
       padding: 22px 18px;
-      backdrop-filter: blur(14px);
-      transition: transform 0.22s ease, border-color 0.22s ease;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.03);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .feature-card:hover {
+    .f-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(242, 92, 25, 0.4);
+      box-shadow: 0 14px 30px rgba(0, 86, 210, 0.08);
     }
 
-    .f-icon {
+    .f-badge {
       width: 42px;
       height: 42px;
       border-radius: 12px;
-      background: rgba(0, 102, 255, 0.15);
-      border: 1px solid rgba(0, 102, 255, 0.28);
+      background: #EFF6FF;
+      color: var(--brand-blue);
       display: grid;
       place-items: center;
       font-size: 19px;
       margin-bottom: 14px;
     }
 
-    .feature-card h3 {
+    .f-card h3 {
       font-size: 15px;
       font-weight: 700;
       margin-bottom: 6px;
+      color: #0F172A;
     }
 
-    .feature-card p {
+    .f-card p {
       font-size: 13px;
       line-height: 1.55;
-      color: var(--text-gray);
+      color: var(--text-muted);
     }
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--border-subtle);
+      border-top: 1px solid var(--border-light);
+      background: #FFFFFF;
       padding: 28px 24px;
       text-align: center;
-      background: rgba(8, 10, 15, 0.85);
     }
 
-    .footer-nav {
+    .footer-links {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
@@ -484,37 +511,37 @@
       margin-bottom: 10px;
     }
 
-    .footer-nav a {
-      color: #CBD5E1;
+    .footer-links a {
+      color: #334155;
       text-decoration: none;
       font-size: 13px;
       font-weight: 600;
       transition: color 0.2s;
     }
 
-    .footer-nav a:hover {
-      color: var(--phonepe-orange);
+    .footer-links a:hover {
+      color: var(--brand-blue);
     }
 
-    .copy {
+    .copyright {
       font-size: 12px;
-      color: #64748B;
+      color: #94A3B8;
     }
 
-    @media (max-width: 920px) {
+    @media (max-width: 900px) {
       .hero {
         grid-template-columns: 1fr;
         text-align: center;
-        gap: 44px;
+        gap: 42px;
       }
-      .hero-desc {
+      .hero-sub {
         margin-left: auto;
         margin-right: auto;
       }
-      .download-wrap {
+      .cta-box {
         align-items: center;
       }
-      .highlights-row {
+      .quick-stats {
         justify-content: center;
       }
       .features-grid {
@@ -534,213 +561,227 @@
   </style>
 </head>
 <body>
-  <div class="ambient-bg"></div>
-  <div class="grid-overlay"></div>
+  <div class="page-bg"></div>
+  <div class="dot-pattern"></div>
 
   <header>
     <a href="#" class="brand">
-      <div class="brand-mark">P</div>
-      <div class="brand-title">Postinway<span>.</span></div>
+      <div class="brand-logo-wrap">
+        <!-- Exact Postinway Blue P + Arrow Logo SVG -->
+        <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="pGradTop" x1="16" y1="8" x2="54" y2="34" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38BDF8"/>
+              <stop offset="100%" stop-color="#0284C7"/>
+            </linearGradient>
+            <linearGradient id="pGradBot" x1="14" y1="56" x2="50" y2="26" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1E3A8A"/>
+              <stop offset="100%" stop-color="#0066FF"/>
+            </linearGradient>
+          </defs>
+          <!-- Upper P curve -->
+          <path d="M22 10H38C47.5 10 53 16 53 24.5C53 33 47.5 39 38 39H23L27 31H37.5C42.2 31 45 28.4 45 24.5C45 20.6 42.2 18 37.5 18H19L22 10Z" fill="url(#pGradTop)"/>
+          <!-- Stem + sweeping arrow -->
+          <path d="M15 54L21 34C23 28 28 25 34 25H37V20L47 27.5L37 35V30H33C29.5 30 27.5 31.8 26.3 35.5L21.5 54H15Z" fill="url(#pGradBot)"/>
+        </svg>
+      </div>
+      <div class="brand-text">Postinway<span>.</span></div>
     </a>
-    <!-- App live hone par is href mein apna exact PhonePe Appstore app URL daal dena -->
-    <a href="https://www.phonepeappstore.com/" class="nav-cta" target="_blank" rel="noopener">
-      Get App ↗
+
+    <!-- App live hone par is href mein apna exact PhonePe Appstore link daal dena -->
+    <a href="https://www.phonepeappstore.com/" class="top-download-pill" target="_blank" rel="noopener">
+      Download App ↗
     </a>
   </header>
 
   <main>
     <section class="hero">
       <div>
-        <div class="pill-tag">
-          <span class="status-dot"></span>
-          Available on PhonePe Appstore
+        <div class="store-pill">
+          <span class="live-dot"></span>
+          Official Android App on PhonePe Appstore
         </div>
 
         <h1>
-          <span class="text-highlight">Post, Poll &amp; Connect</span><br />
-          In Real Time.
+          Share Thoughts, Photos &amp; <span>Live Polls.</span>
         </h1>
 
-        <p class="hero-desc">
-          Share stunning visual stories, run interactive photo &amp; text polls, discover trending feeds, and chat seamlessly with friends—built for a clean, fast social experience.
+        <p class="hero-sub">
+          Postinway brings your feed, trending visual discovery, interactive polls, and instant messaging together in one clean, lightweight app.
         </p>
 
-        <div class="download-wrap">
-          <!-- App live hone par href mein apna exact PhonePe Appstore URL paste karna -->
+        <div class="cta-box">
+          <!-- App live hone par is href mein apna exact PhonePe Appstore app URL daal dena -->
           <a href="https://www.phonepeappstore.com/" class="phonepe-btn" target="_blank" rel="noopener">
-            <div class="pe-circle">पे</div>
+            <div class="pe-badge">पे</div>
             <div>
-              <span class="btn-label-top">Download on</span>
-              <span class="btn-label-main">PhonePe Appstore</span>
+              <span class="btn-small">Download on</span>
+              <span class="btn-big">PhonePe Appstore</span>
             </div>
           </a>
-          <div class="store-caption">
-            <span>✓ Safe &amp; Verified Android Release</span>
-            <span>•</span>
-            <span>Free to Join</span>
-          </div>
+          <div class="meta-note">Free to join • Safe &amp; moderated community</div>
         </div>
 
-        <div class="highlights-row">
-          <div class="hl-box">
-            <strong>Visual Grid</strong>
-            <span>Pinterest-Style Explore</span>
+        <div class="quick-stats">
+          <div class="q-stat">
+            <strong>For You &amp; Polls</strong>
+            <span>Smart Feed Tabs</span>
           </div>
-          <div class="hl-box">
-            <strong>Live Polls</strong>
-            <span>Instant Audience Votes</span>
+          <div class="q-stat">
+            <strong>Explore Grid</strong>
+            <span>Visual Discovery</span>
           </div>
-          <div class="hl-box">
-            <strong>24/7 Safe</strong>
-            <span>AI + Human Moderation</span>
+          <div class="q-stat">
+            <strong>Direct Chat</strong>
+            <span>Instant &amp; Private</span>
           </div>
         </div>
       </div>
 
-      <!-- Interactive App Preview -->
-      <div class="mockup-area">
-        <div class="mockup-glow"></div>
-        <div class="phone-body">
-          <div class="phone-inner">
-            <div class="mock-header">
-              <div class="mock-logo">Postinway<span style="color:#38BDF8;">.</span></div>
-              <div style="font-size:11px; color:#22C55E; font-weight:700;">● ONLINE</div>
+      <!-- Authentic Postinway App Screen Preview -->
+      <div class="phone-wrap">
+        <div class="phone-halo"></div>
+        <div class="phone-shell">
+          <div class="phone-display">
+            <div class="app-nav">
+              <div class="app-wordmark">Postinway<span style="color:#0056D2;">.</span></div>
+              <div class="app-icons">
+                <span>💬</span>
+                <span>🔔</span>
+                <div class="mini-logo-ring">
+                  <svg width="15" height="15" viewBox="0 0 64 64" fill="none">
+                    <path d="M22 10H38C47.5 10 53 16 53 24.5C53 33 47.5 39 38 39H23L27 31H37.5C42.2 31 45 28.4 45 24.5C45 20.6 42.2 18 37.5 18H19L22 10Z" fill="#0EA5E9"/>
+                    <path d="M15 54L21 34C23 28 28 25 34 25H37V20L47 27.5L37 35V30H33C29.5 30 27.5 31.8 26.3 35.5L21.5 54H15Z" fill="#0056D2"/>
+                  </svg>
+                </div>
+              </div>
             </div>
 
-            <div class="mock-chips">
-              <div class="mock-chip active" onclick="switchMockTab('foryou', this)">
-                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=100&q=80" alt="" />
+            <div class="app-search">🔍 Search posts...</div>
+
+            <div class="app-composer">
+              <div class="mini-logo-ring">
+                <svg width="15" height="15" viewBox="0 0 64 64" fill="none">
+                  <path d="M22 10H38C47.5 10 53 16 53 24.5C53 33 47.5 39 38 39H23L27 31H37.5C42.2 31 45 28.4 45 24.5C45 20.6 42.2 18 37.5 18H19L22 10Z" fill="#0EA5E9"/>
+                  <path d="M15 54L21 34C23 28 28 25 34 25H37V20L47 27.5L37 35V30H33C29.5 30 27.5 31.8 26.3 35.5L21.5 54H15Z" fill="#0056D2"/>
+                </svg>
+              </div>
+              <div class="composer-input">Share a thought or ask a question...</div>
+            </div>
+
+            <div class="app-chips">
+              <div class="app-chip active" onclick="setPreviewTab('foryou', this)">
+                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=100&q=80" alt="" />
                 For You
               </div>
-              <div class="mock-chip" onclick="switchMockTab('trending', this)">
+              <div class="app-chip" onclick="setPreviewTab('trending', this)">
                 <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=100&q=80" alt="" />
                 🔥 Trending
               </div>
-              <div class="mock-chip" onclick="switchMockTab('polls', this)">
-                <img src="https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=100&q=80" alt="" />
+              <div class="app-chip" onclick="setPreviewTab('polls', this)">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=100&q=80" alt="" />
                 📊 Polls
               </div>
             </div>
 
-            <div class="mock-card">
-              <div class="mock-author">
-                <img id="mockAvatar" class="mock-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&q=80" alt="" />
+            <div class="app-post">
+              <div class="post-head">
+                <div id="pAvatar" class="user-circle" style="background:#0D9488;">K</div>
                 <div>
-                  <div id="mockName" style="font-size:12px; font-weight:700;">Riya Sharma ✓</div>
-                  <div id="mockHandle" style="font-size:10px; color:#94A3B8;">@riya.frames • 4m ago</div>
+                  <div id="pAuthor" style="font-size:12px; font-weight:700; color:#0F172A;">Khushi</div>
+                  <div id="pMeta" style="font-size:10px; color:#64748B;">@kg1223 • 2h ago</div>
                 </div>
               </div>
-              <img id="mockPhoto" class="mock-img" src="https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=600&q=80" alt="Feed Preview" />
-              <div class="mock-footer">
-                <span id="mockLikes">❤️ 1.8K Likes</span>
-                <span id="mockComments">💬 112 Comments</span>
-                <span>↗ Share</span>
-              </div>
+              <div id="pText" class="post-caption">🌿🍃 Morning breeze &amp; open fields</div>
+              <img id="pImg" class="post-image" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80" alt="Post preview" />
             </div>
 
-            <div class="mock-poll">
-              <div style="font-size:11px; font-weight:700; color:#E2E8F0;">📊 Weekend Photo Theme?</div>
-              <div class="poll-opt" onclick="votePoll(1)">
-                <div id="bar1" class="poll-progress" style="width: 72%;"></div>
-                <span id="txt1">Cyberpunk Night Shots • 72%</span>
-              </div>
-              <div class="poll-opt" onclick="votePoll(2)">
-                <div id="bar2" class="poll-progress" style="width: 28%;"></div>
-                <span id="txt2">Minimal Architecture • 28%</span>
-              </div>
+            <div class="app-bottom-bar">
+              <span class="active-nav">⌂</span>
+              <span>⊞</span>
+              <span style="font-size:18px; color:#0F172A;">+</span>
+              <span>⌕</span>
+              <span>👤</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="features">
+    <section class="features-wrap">
       <div class="features-grid">
-        <div class="feature-card">
-          <div class="f-icon">📸</div>
-          <h3>Visual Discovery</h3>
-          <p>Browse curated photos and trending posts in a fast, clean masonry discovery grid.</p>
+        <div class="f-card">
+          <div class="f-badge">📸</div>
+          <h3>Clean Photo Feed</h3>
+          <p>Post your moments, thoughts, and photography with instant likes and comments.</p>
         </div>
-        <div class="feature-card">
-          <div class="f-icon">📊</div>
-          <h3>Interactive Polls</h3>
-          <p>Create visual or text polls and watch real-time votes roll in from your followers.</p>
+        <div class="f-card">
+          <div class="f-badge">📊</div>
+          <h3>Polls &amp; Questions</h3>
+          <p>Ask questions or run interactive polls right from your home composer bar.</p>
         </div>
-        <div class="feature-card">
-          <div class="f-icon">💬</div>
-          <h3>Direct Chat &amp; QR</h3>
-          <p>Connect instantly with friends via profile QR codes, media sharing, and privacy controls.</p>
+        <div class="f-card">
+          <div class="f-badge">💬</div>
+          <h3>Direct Messaging</h3>
+          <p>Chat privately with friends, share images, and connect via profile QR codes.</p>
         </div>
-        <div class="feature-card">
-          <div class="f-icon">🛡️</div>
-          <h3>Zero-Tolerance Safety</h3>
-          <p>Protected by automated moderation, 1-tap reporting, user blocking, and verified accounts.</p>
+        <div class="f-card">
+          <div class="f-badge">🛡️</div>
+          <h3>Safe &amp; Moderated</h3>
+          <p>Built-in AI moderation, 1-tap post reporting, user blocking, and privacy controls.</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="footer-nav">
+    <div class="footer-links">
       <a href="https://docs.google.com/document/d/e/2PACX-1vSvC_xSVO4GOvXyrmN6EtfSbjFv1qpa9jwgVxFv5VhEvl9KUUBi1FF4Seb6_mP7ec8KbLob4IgLe2i-/pub" target="_blank" rel="noopener">Terms &amp; Privacy Policy</a>
       <a href="https://forms.gle/jg91wGuRkaj5Mtvn7" target="_blank" rel="noopener">Delete Account</a>
       <a href="mailto:supportpostinway@gmail.com">supportpostinway@gmail.com</a>
     </div>
-    <div class="copy">© 2026 Postinway. All rights reserved.</div>
+    <div class="copyright">© 2026 Postinway. All rights reserved.</div>
   </footer>
 
   <script>
-    const tabData = {
+    const previewPosts = {
       foryou: {
-        name: 'Riya Sharma ✓',
-        handle: '@riya.frames • 4m ago',
-        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&q=80',
-        photo: 'https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=600&q=80',
-        likes: '❤️ 1.8K Likes',
-        comments: '💬 112 Comments'
+        initial: 'K',
+        color: '#0D9488',
+        author: 'Khushi',
+        meta: '@kg1223 • 2h ago',
+        text: '🌿🍃 Morning breeze & open fields',
+        img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80'
       },
       trending: {
-        name: 'Kabir Visuals ✓',
-        handle: '@kabir.lens • Trending #1',
-        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80',
-        photo: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80',
-        likes: '❤️ 4.6K Likes',
-        comments: '💬 340 Comments'
+        initial: 'Y',
+        color: '#0056D2',
+        author: 'Yash',
+        meta: '@yash • 🔥 Trending',
+        text: 'Golden hour mountain view ✨',
+        img: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600&q=80'
       },
       polls: {
-        name: 'Ananya Design ✓',
-        handle: '@ananya.ui • Live Poll',
-        avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80',
-        photo: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&q=80',
-        likes: '❤️ 960 Likes',
-        comments: '💬 84 Votes'
+        initial: 'A',
+        color: '#7C3AED',
+        author: 'Aarav',
+        meta: '@aarav • 📊 Poll Post',
+        text: '📊 Which vibe is better — Sunset or Night city?',
+        img: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600&q=80'
       }
     };
 
-    function switchMockTab(key, el) {
-      document.querySelectorAll('.mock-chip').forEach(c => c.classList.remove('active'));
+    function setPreviewTab(key, el) {
+      document.querySelectorAll('.app-chip').forEach(c => c.classList.remove('active'));
       el.classList.add('active');
-      const d = tabData[key];
-      document.getElementById('mockName').textContent = d.name;
-      document.getElementById('mockHandle').textContent = d.handle;
-      document.getElementById('mockAvatar').src = d.avatar;
-      document.getElementById('mockPhoto').src = d.photo;
-      document.getElementById('mockLikes').textContent = d.likes;
-      document.getElementById('mockComments').textContent = d.comments;
-    }
-
-    function votePoll(opt) {
-      if (opt === 1) {
-        document.getElementById('bar1').style.width = '78%';
-        document.getElementById('txt1').textContent = 'Cyberpunk Night Shots • 78% ✓';
-        document.getElementById('bar2').style.width = '22%';
-        document.getElementById('txt2').textContent = 'Minimal Architecture • 22%';
-      } else {
-        document.getElementById('bar1').style.width = '65%';
-        document.getElementById('txt1').textContent = 'Cyberpunk Night Shots • 65%';
-        document.getElementById('bar2').style.width = '35%';
-        document.getElementById('txt2').textContent = 'Minimal Architecture • 35% ✓';
-      }
+      const item = previewPosts[key];
+      const av = document.getElementById('pAvatar');
+      av.textContent = item.initial;
+      av.style.background = item.color;
+      document.getElementById('pAuthor').textContent = item.author;
+      document.getElementById('pMeta').textContent = item.meta;
+      document.getElementById('pText').textContent = item.text;
+      document.getElementById('pImg').src = item.img;
     }
   </script>
 </body>
