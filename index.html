@@ -441,4 +441,307 @@
 
     .feature-card:hover {
       transform: translateY(-4px);
-      border
+      border-color: rgba(242, 92, 25, 0.4);
+    }
+
+    .f-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(0, 102, 255, 0.15);
+      border: 1px solid rgba(0, 102, 255, 0.28);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-gray);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 24px;
+      text-align: center;
+      background: rgba(8, 10, 15, 0.85);
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 22px;
+      margin-bottom: 10px;
+    }
+
+    .footer-nav a {
+      color: #CBD5E1;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .footer-nav a:hover {
+      color: var(--phonepe-orange);
+    }
+
+    .copy {
+      font-size: 12px;
+      color: #64748B;
+    }
+
+    @media (max-width: 920px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 44px;
+      }
+      .hero-desc {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .download-wrap {
+        align-items: center;
+      }
+      .highlights-row {
+        justify-content: center;
+      }
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      .phonepe-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+  <div class="grid-overlay"></div>
+
+  <header>
+    <a href="#" class="brand">
+      <div class="brand-mark">P</div>
+      <div class="brand-title">Postinway<span>.</span></div>
+    </a>
+    <!-- App live hone par is href mein apna exact PhonePe Appstore app URL daal dena -->
+    <a href="https://www.phonepeappstore.com/" class="nav-cta" target="_blank" rel="noopener">
+      Get App ↗
+    </a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="pill-tag">
+          <span class="status-dot"></span>
+          Available on PhonePe Appstore
+        </div>
+
+        <h1>
+          <span class="text-highlight">Post, Poll &amp; Connect</span><br />
+          In Real Time.
+        </h1>
+
+        <p class="hero-desc">
+          Share stunning visual stories, run interactive photo &amp; text polls, discover trending feeds, and chat seamlessly with friends—built for a clean, fast social experience.
+        </p>
+
+        <div class="download-wrap">
+          <!-- App live hone par href mein apna exact PhonePe Appstore URL paste karna -->
+          <a href="https://www.phonepeappstore.com/" class="phonepe-btn" target="_blank" rel="noopener">
+            <div class="pe-circle">पे</div>
+            <div>
+              <span class="btn-label-top">Download on</span>
+              <span class="btn-label-main">PhonePe Appstore</span>
+            </div>
+          </a>
+          <div class="store-caption">
+            <span>✓ Safe &amp; Verified Android Release</span>
+            <span>•</span>
+            <span>Free to Join</span>
+          </div>
+        </div>
+
+        <div class="highlights-row">
+          <div class="hl-box">
+            <strong>Visual Grid</strong>
+            <span>Pinterest-Style Explore</span>
+          </div>
+          <div class="hl-box">
+            <strong>Live Polls</strong>
+            <span>Instant Audience Votes</span>
+          </div>
+          <div class="hl-box">
+            <strong>24/7 Safe</strong>
+            <span>AI + Human Moderation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive App Preview -->
+      <div class="mockup-area">
+        <div class="mockup-glow"></div>
+        <div class="phone-body">
+          <div class="phone-inner">
+            <div class="mock-header">
+              <div class="mock-logo">Postinway<span style="color:#38BDF8;">.</span></div>
+              <div style="font-size:11px; color:#22C55E; font-weight:700;">● ONLINE</div>
+            </div>
+
+            <div class="mock-chips">
+              <div class="mock-chip active" onclick="switchMockTab('foryou', this)">
+                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=100&q=80" alt="" />
+                For You
+              </div>
+              <div class="mock-chip" onclick="switchMockTab('trending', this)">
+                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=100&q=80" alt="" />
+                🔥 Trending
+              </div>
+              <div class="mock-chip" onclick="switchMockTab('polls', this)">
+                <img src="https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=100&q=80" alt="" />
+                📊 Polls
+              </div>
+            </div>
+
+            <div class="mock-card">
+              <div class="mock-author">
+                <img id="mockAvatar" class="mock-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&q=80" alt="" />
+                <div>
+                  <div id="mockName" style="font-size:12px; font-weight:700;">Riya Sharma ✓</div>
+                  <div id="mockHandle" style="font-size:10px; color:#94A3B8;">@riya.frames • 4m ago</div>
+                </div>
+              </div>
+              <img id="mockPhoto" class="mock-img" src="https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=600&q=80" alt="Feed Preview" />
+              <div class="mock-footer">
+                <span id="mockLikes">❤️ 1.8K Likes</span>
+                <span id="mockComments">💬 112 Comments</span>
+                <span>↗ Share</span>
+              </div>
+            </div>
+
+            <div class="mock-poll">
+              <div style="font-size:11px; font-weight:700; color:#E2E8F0;">📊 Weekend Photo Theme?</div>
+              <div class="poll-opt" onclick="votePoll(1)">
+                <div id="bar1" class="poll-progress" style="width: 72%;"></div>
+                <span id="txt1">Cyberpunk Night Shots • 72%</span>
+              </div>
+              <div class="poll-opt" onclick="votePoll(2)">
+                <div id="bar2" class="poll-progress" style="width: 28%;"></div>
+                <span id="txt2">Minimal Architecture • 28%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="f-icon">📸</div>
+          <h3>Visual Discovery</h3>
+          <p>Browse curated photos and trending posts in a fast, clean masonry discovery grid.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">📊</div>
+          <h3>Interactive Polls</h3>
+          <p>Create visual or text polls and watch real-time votes roll in from your followers.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">💬</div>
+          <h3>Direct Chat &amp; QR</h3>
+          <p>Connect instantly with friends via profile QR codes, media sharing, and privacy controls.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">🛡️</div>
+          <h3>Zero-Tolerance Safety</h3>
+          <p>Protected by automated moderation, 1-tap reporting, user blocking, and verified accounts.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-nav">
+      <a href="https://docs.google.com/document/d/e/2PACX-1vSvC_xSVO4GOvXyrmN6EtfSbjFv1qpa9jwgVxFv5VhEvl9KUUBi1FF4Seb6_mP7ec8KbLob4IgLe2i-/pub" target="_blank" rel="noopener">Terms &amp; Privacy Policy</a>
+      <a href="https://forms.gle/jg91wGuRkaj5Mtvn7" target="_blank" rel="noopener">Delete Account</a>
+      <a href="mailto:supportpostinway@gmail.com">supportpostinway@gmail.com</a>
+    </div>
+    <div class="copy">© 2026 Postinway. All rights reserved.</div>
+  </footer>
+
+  <script>
+    const tabData = {
+      foryou: {
+        name: 'Riya Sharma ✓',
+        handle: '@riya.frames • 4m ago',
+        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&q=80',
+        photo: 'https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=600&q=80',
+        likes: '❤️ 1.8K Likes',
+        comments: '💬 112 Comments'
+      },
+      trending: {
+        name: 'Kabir Visuals ✓',
+        handle: '@kabir.lens • Trending #1',
+        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80',
+        photo: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80',
+        likes: '❤️ 4.6K Likes',
+        comments: '💬 340 Comments'
+      },
+      polls: {
+        name: 'Ananya Design ✓',
+        handle: '@ananya.ui • Live Poll',
+        avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80',
+        photo: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&q=80',
+        likes: '❤️ 960 Likes',
+        comments: '💬 84 Votes'
+      }
+    };
+
+    function switchMockTab(key, el) {
+      document.querySelectorAll('.mock-chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      const d = tabData[key];
+      document.getElementById('mockName').textContent = d.name;
+      document.getElementById('mockHandle').textContent = d.handle;
+      document.getElementById('mockAvatar').src = d.avatar;
+      document.getElementById('mockPhoto').src = d.photo;
+      document.getElementById('mockLikes').textContent = d.likes;
+      document.getElementById('mockComments').textContent = d.comments;
+    }
+
+    function votePoll(opt) {
+      if (opt === 1) {
+        document.getElementById('bar1').style.width = '78%';
+        document.getElementById('txt1').textContent = 'Cyberpunk Night Shots • 78% ✓';
+        document.getElementById('bar2').style.width = '22%';
+        document.getElementById('txt2').textContent = 'Minimal Architecture • 22%';
+      } else {
+        document.getElementById('bar1').style.width = '65%';
+        document.getElementById('txt1').textContent = 'Cyberpunk Night Shots • 65%';
+        document.getElementById('bar2').style.width = '35%';
+        document.getElementById('txt2').textContent = 'Minimal Architecture • 35% ✓';
+      }
+    }
+  </script>
+</body>
+</html>
