@@ -137,7 +137,7 @@
       margin: 10px auto 64px;
       padding: 16px 24px;
       display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 48px;
       align-items: center;
     }
@@ -267,7 +267,7 @@
       color: var(--text-muted);
     }
 
-    /* Authentic Postinway App Phone Frame */
+    /* Real App Screenshot Inside Sleek Phone Bezel */
     .phone-wrap {
       position: relative;
       display: flex;
@@ -276,10 +276,10 @@
 
     .phone-halo {
       position: absolute;
-      width: 320px;
-      height: 320px;
-      background: radial-gradient(circle, rgba(0, 86, 210, 0.18), rgba(14, 165, 233, 0.12), transparent 70%);
-      filter: blur(36px);
+      width: 310px;
+      height: 310px;
+      background: radial-gradient(circle, rgba(0, 86, 210, 0.20), rgba(14, 165, 233, 0.14), transparent 70%);
+      filter: blur(38px);
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
@@ -289,176 +289,20 @@
     .phone-shell {
       position: relative;
       z-index: 1;
-      width: 316px;
+      width: 286px;
       background: #0F172A;
       border-radius: 42px;
-      padding: 11px;
-      box-shadow: 0 28px 65px rgba(15, 23, 42, 0.22);
+      padding: 10px;
+      border: 2px solid #1E293B;
+      box-shadow: 0 28px 65px rgba(15, 23, 42, 0.24);
     }
 
-    .phone-display {
-      background: #FFFFFF;
+    .phone-screen-img {
+      width: 100%;
+      height: auto;
       border-radius: 32px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .app-nav {
-      padding: 14px 14px 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .app-wordmark {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.6px;
-      color: #0F172A;
-    }
-
-    .app-icons {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #475569;
-    }
-
-    .mini-logo-ring {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1.5px solid #0056D2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #fff;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .mini-logo-ring img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      transform: scale(1.45) translate(0.5px, -0.5px);
-      transform-origin: center;
       display: block;
-    }
-
-    .app-search {
-      margin: 0 12px 8px;
-      background: #F1F5F9;
-      border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 11px;
-      color: #94A3B8;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .app-composer {
-      margin: 0 12px 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .composer-input {
-      flex: 1;
-      background: #F1F5F9;
-      border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 11px;
-      color: #64748B;
-    }
-
-    .app-chips {
-      padding: 0 12px 10px;
-      display: flex;
-      gap: 6px;
-      border-bottom: 1px solid #F1F5F9;
-    }
-
-    .app-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: #F1F5F9;
-      color: #1E293B;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .app-chip.active {
-      background: #0056D2;
-      color: #FFFFFF;
-    }
-
-    .app-chip img {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
       object-fit: cover;
-    }
-
-    .app-post {
-      padding: 10px 12px;
-    }
-
-    .post-head {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .user-circle {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: #0D9488;
-      color: #fff;
-      font-weight: 700;
-      font-size: 13px;
-      display: grid;
-      place-items: center;
-    }
-
-    .post-caption {
-      font-size: 12px;
-      margin-bottom: 7px;
-      color: #0F172A;
-    }
-
-    .post-image {
-      width: 100%;
-      height: 205px;
-      border-radius: 12px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .app-bottom-bar {
-      border-top: 1px solid #E2E8F0;
-      padding: 9px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #FFFFFF;
-      color: #64748B;
-      font-size: 15px;
-    }
-
-    .app-bottom-bar .active-nav {
-      color: #0056D2;
-      font-weight: 800;
     }
 
     /* Feature Cards */
@@ -640,66 +484,15 @@
         </div>
       </div>
 
-      <!-- Authentic Postinway App Screen Preview -->
+      <!-- Real Postinway App Home Feed Screenshot -->
       <div class="phone-wrap">
         <div class="phone-halo"></div>
         <div class="phone-shell">
-          <div class="phone-display">
-            <div class="app-nav">
-              <div class="app-wordmark">Postinway<span style="color:#0056D2;">.</span></div>
-              <div class="app-icons">
-                <span>💬</span>
-                <span>🔔</span>
-                <div class="mini-logo-ring">
-                  <img src="https://raw.githubusercontent.com/yashgupta3739-ai/postinway-web/main/image_18c78f3f.png" alt="Logo" />
-                </div>
-              </div>
-            </div>
-
-            <div class="app-search">🔍 Search posts...</div>
-
-            <div class="app-composer">
-              <div class="mini-logo-ring">
-                <img src="https://raw.githubusercontent.com/yashgupta3739-ai/postinway-web/main/image_18c78f3f.png" alt="Logo" />
-              </div>
-              <div class="composer-input">Share a thought or ask a question...</div>
-            </div>
-
-            <div class="app-chips">
-              <div class="app-chip active" onclick="setPreviewTab('foryou', this)">
-                <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=100&q=80" alt="" />
-                For You
-              </div>
-              <div class="app-chip" onclick="setPreviewTab('trending', this)">
-                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=100&q=80" alt="" />
-                🔥 Trending
-              </div>
-              <div class="app-chip" onclick="setPreviewTab('polls', this)">
-                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=100&q=80" alt="" />
-                📊 Polls
-              </div>
-            </div>
-
-            <div class="app-post">
-              <div class="post-head">
-                <div id="pAvatar" class="user-circle" style="background:#0D9488;">K</div>
-                <div>
-                  <div id="pAuthor" style="font-size:12px; font-weight:700; color:#0F172A;">Khushi</div>
-                  <div id="pMeta" style="font-size:10px; color:#64748B;">@kg1223 • 2h ago</div>
-                </div>
-              </div>
-              <div id="pText" class="post-caption">🌿🍃 Morning breeze &amp; open fields</div>
-              <img id="pImg" class="post-image" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80" alt="Post preview" />
-            </div>
-
-            <div class="app-bottom-bar">
-              <span class="active-nav">⌂</span>
-              <span>⊞</span>
-              <span style="font-size:18px; color:#0F172A;">+</span>
-              <span>⌕</span>
-              <span>👤</span>
-            </div>
-          </div>
+          <img
+            class="phone-screen-img"
+            src="https://raw.githubusercontent.com/yashgupta3739-ai/postinway-web/main/Screenshot_20261202_000855.jpg"
+            alt="Postinway App Home Feed"
+          />
         </div>
       </div>
     </section>
@@ -738,47 +531,5 @@
     </div>
     <div class="copyright">© 2026 Postinway. All rights reserved.</div>
   </footer>
-
-  <script>
-    const previewPosts = {
-      foryou: {
-        initial: 'K',
-        color: '#0D9488',
-        author: 'Khushi',
-        meta: '@kg1223 • 2h ago',
-        text: '🌿🍃 Morning breeze & open fields',
-        img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80'
-      },
-      trending: {
-        initial: 'Y',
-        color: '#0056D2',
-        author: 'Yash',
-        meta: '@yash • 🔥 Trending',
-        text: 'Golden hour mountain view ✨',
-        img: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600&q=80'
-      },
-      polls: {
-        initial: 'A',
-        color: '#7C3AED',
-        author: 'Aarav',
-        meta: '@aarav • 📊 Poll Post',
-        text: '📊 Which vibe is better — Sunset or Night city?',
-        img: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600&q=80'
-      }
-    };
-
-    function setPreviewTab(key, el) {
-      document.querySelectorAll('.app-chip').forEach(c => c.classList.remove('active'));
-      el.classList.add('active');
-      const item = previewPosts[key];
-      const av = document.getElementById('pAvatar');
-      av.textContent = item.initial;
-      av.style.background = item.color;
-      document.getElementById('pAuthor').textContent = item.author;
-      document.getElementById('pMeta').textContent = item.meta;
-      document.getElementById('pText').textContent = item.text;
-      document.getElementById('pImg').src = item.img;
-    }
-  </script>
 </body>
 </html>
