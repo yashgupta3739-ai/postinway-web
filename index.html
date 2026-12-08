@@ -3,8 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Postinway. — Share Thoughts, Photos & Polls</title>
-  <meta name="description" content="Postinway is a clean, fast social app to share photos, ask questions, run live polls, and connect with friends. Download on PhonePe Appstore." />
+  <title>Postinway — Download Official Android App | Share Photos, Polls &amp; Chats</title>
+  <meta name="description" content="Download Postinway official Android app. A clean, fast Indian social platform to share photos, run interactive polls and quizzes, and chat privately with friends." />
+  <meta name="keywords" content="Postinway, Postinway app, Postinway download, Postinway APK, Indian social app, polls and quiz app" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Google / WhatsApp / Social Preview Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Postinway" />
+  <meta property="og:title" content="Postinway — Share Thoughts, Photos &amp; Live Polls" />
+  <meta property="og:description" content="Download Postinway official Android app. Share photos, interactive quizzes, polls, and instant chats." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/yashgupta3739-ai/postinway-web/main/image_18c78f3f.png" />
+
   <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/yashgupta3739-ai/postinway-web/main/image_18c78f3f.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +25,7 @@
       --bg-card: #FFFFFF;
       --brand-blue: #0056D2;
       --brand-sky: #0EA5E9;
-      --phonepe-orange: #F25C19;
+      --store-accent: #0056D2;
       --text-dark: #0F172A;
       --text-muted: #64748B;
       --border-light: #E2E8F0;
@@ -42,7 +52,7 @@
       z-index: -2;
       background:
         radial-gradient(circle at 10% 15%, rgba(0, 86, 210, 0.09), transparent 42%),
-        radial-gradient(circle at 90% 20%, rgba(242, 92, 25, 0.08), transparent 40%),
+        radial-gradient(circle at 90% 20%, rgba(14, 165, 233, 0.09), transparent 40%),
         radial-gradient(circle at 50% 95%, rgba(14, 165, 233, 0.08), transparent 45%),
         #F8FAFC;
     }
@@ -126,8 +136,8 @@
     }
 
     .top-download-pill:hover {
-      border-color: var(--phonepe-orange);
-      color: var(--phonepe-orange);
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
       transform: translateY(-1px);
     }
 
@@ -186,7 +196,7 @@
       margin-bottom: 30px;
     }
 
-    /* Official PhonePe Appstore Download CTA */
+    /* Official Download CTA */
     .cta-box {
       display: flex;
       flex-direction: column;
@@ -195,33 +205,33 @@
       margin-bottom: 34px;
     }
 
-    .phonepe-btn {
+    .download-btn {
       display: inline-flex;
       align-items: center;
       gap: 15px;
-      background: linear-gradient(135deg, var(--phonepe-orange) 0%, #E04B0B 100%);
+      background: linear-gradient(135deg, #0056D2 0%, #0EA5E9 100%);
       color: #FFFFFF;
       text-decoration: none;
       padding: 14px 28px;
       border-radius: 18px;
-      box-shadow: 0 14px 32px rgba(242, 92, 25, 0.28);
+      box-shadow: 0 14px 32px rgba(0, 86, 210, 0.28);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .phonepe-btn:hover {
+    .download-btn:hover {
       transform: translateY(-3px);
-      box-shadow: 0 20px 40px rgba(242, 92, 25, 0.38);
+      box-shadow: 0 20px 40px rgba(0, 86, 210, 0.36);
     }
 
-    .pe-badge {
+    .store-badge {
       width: 44px;
       height: 44px;
       border-radius: 50%;
       background: #FFFFFF;
-      color: var(--phonepe-orange);
+      color: var(--brand-blue);
       display: grid;
       place-items: center;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 900;
       flex-shrink: 0;
     }
@@ -231,7 +241,7 @@
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.8px;
-      color: #FFEDD5;
+      color: #DBEAFE;
       font-weight: 700;
     }
 
@@ -415,7 +425,7 @@
       .features-grid {
         grid-template-columns: 1fr;
       }
-      .phonepe-btn {
+      .download-btn {
         width: 100%;
         justify-content: center;
       }
@@ -434,8 +444,8 @@
       <div class="brand-text">Postinway<span>.</span></div>
     </a>
 
-    <!-- App live hone par is href mein apna exact PhonePe Appstore link daal dena -->
-    <a href="https://www.phonepeappstore.com/" class="top-download-pill" target="_blank" rel="noopener">
+    <!-- Uptodown par app live hone par is href mein apna exact Uptodown link daal dena -->
+    <a href="https://en.uptodown.com/android" class="top-download-pill" target="_blank" rel="noopener">
       Download App ↗
     </a>
   </header>
@@ -445,7 +455,7 @@
       <div>
         <div class="store-pill">
           <span class="live-dot"></span>
-          Official Android App on PhonePe Appstore
+          Official Android App • Available on Uptodown
         </div>
 
         <h1>
@@ -453,19 +463,19 @@
         </h1>
 
         <p class="hero-sub">
-          Postinway brings your feed, trending visual discovery, interactive polls, and instant messaging together in one clean, lightweight app.
+          Postinway brings your feed, trending visual discovery, interactive polls &amp; quizzes, and instant messaging together in one clean, lightweight app.
         </p>
 
         <div class="cta-box">
-          <!-- App live hone par is href mein apna exact PhonePe Appstore app URL daal dena -->
-          <a href="https://www.phonepeappstore.com/" class="phonepe-btn" target="_blank" rel="noopener">
-            <div class="pe-badge">पे</div>
+          <!-- Uptodown par app live hone par is href mein apna exact Uptodown app page URL daal dena -->
+          <a href="https://en.uptodown.com/android" class="download-btn" target="_blank" rel="noopener">
+            <div class="store-badge">↓</div>
             <div>
-              <span class="btn-small">Download on</span>
-              <span class="btn-big">PhonePe Appstore</span>
+              <span class="btn-small">Download Android APK on</span>
+              <span class="btn-big">Uptodown Store</span>
             </div>
           </a>
-          <div class="meta-note">Free to join • Safe &amp; moderated community</div>
+          <div class="meta-note">Free to join • Antivirus verified • Safe &amp; moderated community</div>
         </div>
 
         <div class="quick-stats">
@@ -506,8 +516,8 @@
         </div>
         <div class="f-card">
           <div class="f-badge">📊</div>
-          <h3>Polls &amp; Questions</h3>
-          <p>Ask questions or run interactive polls right from your home composer bar.</p>
+          <h3>Polls &amp; Quizzes</h3>
+          <p>Ask questions or run interactive polls and quizzes right from your home feed.</p>
         </div>
         <div class="f-card">
           <div class="f-badge">💬</div>
@@ -517,7 +527,7 @@
         <div class="f-card">
           <div class="f-badge">🛡️</div>
           <h3>Safe &amp; Moderated</h3>
-          <p>Built-in AI moderation, 1-tap post reporting, user blocking, and privacy controls.</p>
+          <p>Built-in moderation, 1-tap post reporting, user blocking, and privacy controls.</p>
         </div>
       </div>
     </section>
