@@ -25,7 +25,8 @@
       --bg-card: #FFFFFF;
       --brand-blue: #0056D2;
       --brand-sky: #0EA5E9;
-      --store-accent: #0056D2;
+      --store-orange: #FF5500;
+      --store-orange-light: #FF7A00;
       --text-dark: #0F172A;
       --text-muted: #64748B;
       --border-light: #E2E8F0;
@@ -51,9 +52,9 @@
       inset: 0;
       z-index: -2;
       background:
-        radial-gradient(circle at 10% 15%, rgba(0, 86, 210, 0.09), transparent 42%),
-        radial-gradient(circle at 90% 20%, rgba(14, 165, 233, 0.09), transparent 40%),
-        radial-gradient(circle at 50% 95%, rgba(14, 165, 233, 0.08), transparent 45%),
+        radial-gradient(circle at 10% 15%, rgba(255, 85, 0, 0.08), transparent 42%),
+        radial-gradient(circle at 90% 20%, rgba(14, 165, 233, 0.08), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(255, 122, 0, 0.07), transparent 45%),
         #F8FAFC;
     }
 
@@ -116,7 +117,7 @@
     }
 
     .brand-text span {
-      color: var(--brand-blue);
+      color: var(--store-orange);
     }
 
     .top-download-pill {
@@ -136,8 +137,8 @@
     }
 
     .top-download-pill:hover {
-      border-color: var(--brand-blue);
-      color: var(--brand-blue);
+      border-color: var(--store-orange);
+      color: var(--store-orange);
       transform: translateY(-1px);
     }
 
@@ -156,9 +157,9 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #EFF6FF;
-      border: 1px solid #BFDBFE;
-      color: var(--brand-blue);
+      background: #FFF7ED;
+      border: 1px solid #FED7AA;
+      color: #EA580C;
       padding: 7px 14px;
       border-radius: 999px;
       font-size: 13px;
@@ -170,7 +171,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #16A34A;
+      background: #FF5500;
     }
 
     h1 {
@@ -183,7 +184,7 @@
     }
 
     h1 span {
-      background: linear-gradient(135deg, #0056D2 0%, #0EA5E9 100%);
+      background: linear-gradient(135deg, #FF5500 0%, #FF8A00 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -209,18 +210,18 @@
       display: inline-flex;
       align-items: center;
       gap: 15px;
-      background: linear-gradient(135deg, #0056D2 0%, #0EA5E9 100%);
+      background: linear-gradient(135deg, #FF5500 0%, #FF7A00 100%);
       color: #FFFFFF;
       text-decoration: none;
       padding: 14px 28px;
       border-radius: 18px;
-      box-shadow: 0 14px 32px rgba(0, 86, 210, 0.28);
+      box-shadow: 0 14px 32px rgba(255, 85, 0, 0.28);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .download-btn:hover {
       transform: translateY(-3px);
-      box-shadow: 0 20px 40px rgba(0, 86, 210, 0.36);
+      box-shadow: 0 20px 40px rgba(255, 85, 0, 0.36);
     }
 
     .store-badge {
@@ -228,7 +229,7 @@
       height: 44px;
       border-radius: 50%;
       background: #FFFFFF;
-      color: var(--brand-blue);
+      color: var(--store-orange);
       display: grid;
       place-items: center;
       font-size: 22px;
@@ -241,7 +242,7 @@
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.8px;
-      color: #DBEAFE;
+      color: #FFEDD5;
       font-weight: 700;
     }
 
@@ -288,7 +289,7 @@
       position: absolute;
       width: 310px;
       height: 310px;
-      background: radial-gradient(circle, rgba(0, 86, 210, 0.20), rgba(14, 165, 233, 0.14), transparent 70%);
+      background: radial-gradient(circle, rgba(255, 85, 0, 0.18), rgba(255, 138, 0, 0.12), transparent 70%);
       filter: blur(38px);
       top: 50%;
       left: 50%;
@@ -339,15 +340,15 @@
 
     .f-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 14px 30px rgba(0, 86, 210, 0.08);
+      box-shadow: 0 14px 30px rgba(255, 85, 0, 0.09);
     }
 
     .f-badge {
       width: 42px;
       height: 42px;
       border-radius: 12px;
-      background: #EFF6FF;
-      color: var(--brand-blue);
+      background: #FFF7ED;
+      color: var(--store-orange);
       display: grid;
       place-items: center;
       font-size: 19px;
@@ -392,7 +393,7 @@
     }
 
     .footer-links a:hover {
-      color: var(--brand-blue);
+      color: var(--store-orange);
     }
 
     .copyright {
